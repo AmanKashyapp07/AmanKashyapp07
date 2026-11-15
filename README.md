@@ -1,65 +1,87 @@
 # Aman Kashyap
 
-**B.Tech IT @ IIIT Allahabad | Backend & Systems Engineering**
+**Backend and Systems engineer** · Third-year B.Tech, Information Technology at IIIT Allahabad
 
-I build backend systems and developer infrastructure, with a focus on distributed systems, concurrency, and practical AI tooling.
+I build the infrastructure that applications run on top of. My projects include a collaborative IDE with CRDT-based editing, a CI engine with DAG scheduling, and an LLM gateway that cuts inference cost through caching and request coalescing. I am drawn to problems where concurrency, isolation, and cost have to be solved together.
+
+Currently building **Hindsight**, an observability layer for LLM agents.
+
+[GitHub](https://github.com/AmanKashyapp07) · [Projects](#selected-projects)
+
+---
+
+## Engineering Focus
+
+- **Concurrency and coordination:** conflict-free replication, job scheduling, and request coalescing
+- **Isolation and execution:** containerized workloads, PTY-backed sessions, and disposable build environments
+- **LLM infrastructure:** cost control, caching, tracing, and failure analysis for inference and agent workloads
 
 ---
 
 ## Selected Projects
 
 ### [NexusIDE](https://github.com/AmanKashyapp07/NexusIDE)
-**A real-time collaborative development environment.**
+*Real-time collaborative development environment*
 
-A browser-based IDE that lets developers edit together, use interactive terminals, and work inside isolated Docker-backed environments.
+A browser-based IDE where multiple developers edit the same codebase simultaneously, each with an independent terminal running inside an isolated Docker environment.
 
-- Yjs CRDTs for conflict-free collaborative editing
-- Independent terminal sessions backed by Docker and Linux PTYs
-- Redis and PostgreSQL for coordination and persistence
+- Conflict-free collaborative editing using Yjs CRDTs, so concurrent edits merge without a central lock
+- Per-session terminals backed by Docker containers and Linux PTYs
+- Redis for real-time coordination and PostgreSQL for persistence
 
-`React` · `TypeScript` · `Node.js` · `Yjs` · `Redis` · `PostgreSQL` · `Docker`
+`React` `TypeScript` `Node.js` `Yjs` `Redis` `PostgreSQL` `Docker`
 
 ### [MagnusCI](https://github.com/AmanKashyapp07/MagnusCI)
-**A container-native CI/CD execution engine.**
+*Container-native CI/CD execution engine*
 
-A self-hosted CI system that validates pipeline dependencies, schedules independent jobs concurrently, and runs build stages in disposable containers.
+A self-hosted CI system that validates pipeline definitions, runs independent jobs in parallel, and executes every build stage in a disposable container.
 
-- Dependency-aware DAG scheduling with a dynamic readiness frontier
-- Asynchronous job processing using BullMQ and Redis
-- Docker-isolated execution with real-time build-log streaming
+- Dependency-aware DAG scheduling that tracks a dynamic readiness frontier, dispatching each job the moment its prerequisites complete
+- Asynchronous job processing with BullMQ and Redis
+- Docker-isolated stages with live build-log streaming to the UI
 
-`Node.js` · `Express` · `BullMQ` · `Redis` · `PostgreSQL` · `Docker` · `React`
+`Node.js` `Express` `BullMQ` `Redis` `PostgreSQL` `Docker` `React`
 
 ### [Token Optimiser](https://github.com/AmanKashyapp07/Token-Optimiser)
-**A cost-aware, OpenAI-compatible LLM inference gateway.**
+*Cost-aware, OpenAI-compatible LLM inference gateway*
 
-A CPU-first proxy that reduces unnecessary inference work through output constraints, semantic caching, and request coalescing.
+A CPU-first proxy that sits in front of an LLM provider and cuts unnecessary inference work without changing the client API.
 
-- Token-budget and output-format controls
-- Dual-tier semantic caching and singleflight request coalescing
-- Request tracing, latency analysis, and applied machine learning
+- Token-budget and output-format controls to constrain response size
+- Dual-tier semantic caching to reuse answers for similar prompts
+- Singleflight request coalescing so concurrent identical requests trigger one upstream call
+- Request tracing and latency analysis, with applied machine learning for routing and optimization decisions
 
-`Python` · `FastAPI` · `TypeScript` · `React` · `scikit-learn` · `SQLite`
+`Python` `FastAPI` `TypeScript` `React` `scikit-learn` `SQLite`
 
 ### [Hindsight](https://github.com/AmanKashyapp07/Hindsight)
-**Observability and tracing for LLM agents.**
+*Observability and tracing for LLM agents* (in development)
 
-A framework-agnostic project in development to capture agent runs and make tool calls, latency, token usage, cost, and failures easier to inspect.
+A framework-agnostic tool for capturing agent runs and making tool calls, latency, token usage, cost, and failures easy to inspect and debug.
 
-- TypeScript SDK planned for trace and span capture
-- Asynchronous ingestion pipeline using Redis and BullMQ
-- Planned trace search, step-by-step replay, and cost analytics
+- TypeScript SDK for trace and span capture
+- Asynchronous ingestion pipeline built on Redis and BullMQ
+- Trace search, step-by-step replay, and cost analytics
 
-`TypeScript` · `Node.js` · `Express` · `Redis` · `BullMQ` · `PostgreSQL` · `React`
+The architecture and roadmap are documented in the repository.
 
-*Status: In development; architecture and roadmap are documented in the repository.*
+`TypeScript` `Node.js` `Express` `Redis` `BullMQ` `PostgreSQL` `React`
+
+---
+
+## Core Skills
+
+| Area | Technologies |
+| --- | --- |
+| Languages | TypeScript, JavaScript, Python |
+| Backend | Node.js, Express, FastAPI |
+| Data and messaging | PostgreSQL, Redis, BullMQ, SQLite |
+| Infrastructure | Docker, Linux |
+| Frontend | React |
+| Specialties | Distributed systems, concurrency, caching, system design, LLM infrastructure |
 
 ---
 
-## Areas of Interest
-
-Backend engineering · Distributed systems · Databases · Caching · Concurrency · System design · LLM infrastructure
-
----
+## Connect
 
 [GitHub](https://github.com/AmanKashyapp07)
