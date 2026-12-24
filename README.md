@@ -24,33 +24,33 @@ $ aman --principles
 benchmark it. isolate it. test it.
 ```
 
-> **−43.5%** LLM cost per correct task &nbsp;·&nbsp; **363×** faster sandbox checkout &nbsp;·&nbsp; **−17.3%** CI pipeline latency &nbsp;·&nbsp; **667** tests across the top two projects
+> **0** false cache hits / 350 adversarial pairs &nbsp;·&nbsp; **37.97 ms** CRDT convergence at 10 clients &nbsp;·&nbsp; **−17.3%** CI pipeline latency &nbsp;·&nbsp; **667** tests across the top two projects
 
 ## At a glance
 
 | Project | What it is | Headline result |
 | --- | --- | --- |
-| **[Token Optimiser](https://github.com/AmanKashyapp07/Token-Optimiser)** | OpenAI-compatible LLM inference gateway | **−43.5% cost per correct task**, 0% truncation |
-| **[NexusIDE](https://github.com/AmanKashyapp07/NexusIDE)** | Multiplayer browser IDE, CRDT editing, Docker sandboxes | **363× faster sandbox checkout** — 0.326 ms vs 118.5 ms cold |
+| **[Token Optimiser](https://github.com/AmanKashyapp07/Token-Optimiser)** | OpenAI-compatible LLM inference gateway | **0 false cache hits** across 350 adversarial prompt pairs |
+| **[NexusIDE](https://github.com/AmanKashyapp07/NexusIDE)** | Multiplayer browser IDE, CRDT editing, Docker sandboxes | **37.97 ms convergence at 10 clients**, bit-for-bit identical |
 | **[MagnusCI](https://github.com/AmanKashyapp07/MagnusCI)** | Self-hosted, container-native CI/CD engine | **−17.3% pipeline latency** from readiness-frontier scheduling |
 
 ## Selected work
 
-### [Token Optimiser](https://github.com/AmanKashyapp07/Token-Optimiser) — −43.5% LLM cost, without touching client code
+### [Token Optimiser](https://github.com/AmanKashyapp07/Token-Optimiser) — semantic caching with 0 false hits
 
-A CPU-first, OpenAI-compatible gateway: point your existing SDK at a new `base_url` and it removes redundant inference work in front of the provider. On a 250-task benchmark it cuts cost per correct task by **43.5%** vs unconstrained GPT-4o, with **0% truncation** — where a naive static token cap truncates 28% of answers.
+A CPU-first, OpenAI-compatible gateway: point your existing SDK at a new `base_url` and it removes redundant inference work in front of the provider. Semantic caching is only safe if similar-but-different prompts never collide — across **350 adversarial prompt pairs designed to trap it, it served 0 false hits.** The payoff: **43.5% lower cost per correct task** vs unconstrained GPT-4o on a 250-task benchmark, with 0% truncation where a naive static token cap truncates 28%.
 
-- **Two-layer caching** — exact hits in <0.15 ms; semantic hits at 1.85 ms median, guarded by 9 deterministic validation gates so similar-but-different prompts never collide. **0 false hits across 350 adversarial prompt pairs.**
+- **Two-layer caching** — exact hits in <0.15 ms; semantic hits at 1.85 ms median, guarded by 9 deterministic validation gates (system-prompt hash, negation, numbers, proper nouns, and more).
 - **Singleflight coalescing** — concurrent identical requests become one upstream call (>1,200 req/s coalesced), plus complexity-based model routing and adaptive output budgeting predicted per request.
 - 284 tests.
 
 `Python` `FastAPI` `Redis` `React` `scikit-learn` `Docker`
 
-### [NexusIDE](https://github.com/AmanKashyapp07/NexusIDE) — 363× faster sandbox checkout, multiplayer by default
+### [NexusIDE](https://github.com/AmanKashyapp07/NexusIDE) — 10 editors, one codebase, 37.97 ms convergence
 
-A browser IDE where multiple developers edit the same codebase at once, each with a real bash terminal in an isolated Docker sandbox. A warm sandbox pool checks out in **0.326 ms vs 118.5 ms cold — 363×** — so joining a session feels instant instead of like booting a machine.
+A browser IDE where multiple developers edit the same codebase at once, each with a real bash terminal in an isolated Docker sandbox. Concurrent edits converge in **37.97 ms median at 10 clients, bit-for-bit identical** — no locks, no central arbiter, no lost keystrokes.
 
-- **Lock-free collaboration** — Yjs CRDTs merge concurrent edits deterministically: 37.97 ms median convergence at 10 clients, bit-for-bit identical, no central lock.
+- **Instant sessions** — a warm sandbox pool checks out in 0.326 ms vs 118.5 ms cold (**363×**), so joining feels instant instead of like booting a machine.
 - **Hard isolation** — cgroup limits on CPU, memory, and process count per sandbox, so one session can't take down the rest.
 - **Redis write-behind** — a 500-update burst in 0.24 ms and 98% fewer database writes. 383 tests, plus property-based fuzzing and Playwright E2E.
 
