@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Aman Kashyap — Backend and AI infrastructure, IIIT Allahabad">
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#21262d"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="0.55" stop-color="#0d1117" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#0d1117" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="360" rx="16" fill="#0d1117"/>
+  <rect width="1200" height="360" rx="16" fill="url(#dots)"/>
+  <rect width="1200" height="360" rx="16" fill="url(#fade)"/>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="16" fill="none" stroke="#30363d"/>
+
+  <!-- left: identity -->
+  <text x="56" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#3fb950">aman@iiita:~$ whoami</text>
+  <text x="54" y="148" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1" fill="#f0f6fc">Aman Kashyap</text>
+  <text x="56" y="190" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#c9d1d9">Backend &amp; AI infrastructure</text>
+  <text x="56" y="224" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#8b949e">3rd-year B.Tech IT · IIIT Allahabad</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+    <rect x="56" y="258" width="300" height="34" rx="17" fill="none" stroke="#238636"/>
+    <circle cx="78" cy="275" r="5" fill="#3fb950"/>
+    <text x="94" y="280" fill="#c9d1d9">concurrency · isolation · cost</text>
+    <rect x="370" y="258" width="196" height="34" rx="17" fill="none" stroke="#30363d"/>
+    <text x="390" y="280" fill="#8b949e">SWE / backend / AI infra</text>
+  </g>
+
+  <!-- right: terminal card -->
+  <g>
+    <rect x="700" y="52" width="444" height="256" rx="12" fill="#010409" stroke="#30363d"/>
+    <line x1="700" y1="92" x2="1144" y2="92" stroke="#21262d"/>
+    <circle cx="728" cy="72" r="6" fill="#f85149"/>
+    <circle cx="750" cy="72" r="6" fill="#d29922"/>
+    <circle cx="772" cy="72" r="6" fill="#3fb950"/>
+    <text x="796" y="78" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#8b949e">projects — zsh</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5">
+      <text x="728" y="128" fill="#3fb950">$ ls ~/projects</text>
+      <text x="728" y="158" fill="#58a6ff">token-optimiser/</text>
+      <text x="728" y="184" fill="#58a6ff">nexuside/</text>
+      <text x="728" y="210" fill="#58a6ff">magnusci/</text>
+      <text x="728" y="248" fill="#3fb950">$ cat principles.txt</text>
+      <text x="728" y="276" fill="#c9d1d9">benchmark it. isolate it. test it.</text>
+    </g>
+  </g>
+</svg>

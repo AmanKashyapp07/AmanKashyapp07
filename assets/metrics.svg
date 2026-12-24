@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="196" viewBox="0 0 1200 196" role="img" aria-label="Selected metrics: minus 43.5 percent LLM cost, 0.326 millisecond sandbox checkout, 1363 CI jobs per second, 667 tests">
+  <rect width="1200" height="196" rx="16" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="1199" height="195" rx="16" fill="none" stroke="#30363d"/>
+
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- tile 1 -->
+    <text x="48" y="82" font-size="44" font-weight="700" fill="#f0f6fc">−43.5%</text>
+    <text x="48" y="116" font-size="16" fill="#c9d1d9">LLM cost per correct task</text>
+    <text x="48" y="142" font-size="14" fill="#8b949e">Token Optimiser vs unconstrained GPT-4o</text>
+
+    <line x1="300" y1="36" x2="300" y2="160" stroke="#21262d"/>
+
+    <!-- tile 2 -->
+    <text x="348" y="82" font-size="44" font-weight="700" fill="#f0f6fc">0.326<tspan font-size="24" fill="#8b949e"> ms</tspan></text>
+    <text x="348" y="116" font-size="16" fill="#c9d1d9">warm sandbox checkout</text>
+    <text x="348" y="142" font-size="14" fill="#8b949e">NexusIDE · 363× vs cold start</text>
+
+    <line x1="600" y1="36" x2="600" y2="160" stroke="#21262d"/>
+
+    <!-- tile 3 -->
+    <text x="648" y="82" font-size="44" font-weight="700" fill="#f0f6fc">1,363<tspan font-size="24" fill="#8b949e"> /s</tspan></text>
+    <text x="648" y="116" font-size="16" fill="#c9d1d9">CI jobs processed</text>
+    <text x="648" y="142" font-size="14" fill="#8b949e">MagnusCI · BullMQ at concurrency 8</text>
+
+    <line x1="900" y1="36" x2="900" y2="160" stroke="#21262d"/>
+
+    <!-- tile 4 -->
+    <text x="948" y="82" font-size="44" font-weight="700" fill="#3fb950">667</text>
+    <text x="948" y="116" font-size="16" fill="#c9d1d9">tests, top two projects</text>
+    <text x="948" y="142" font-size="14" fill="#8b949e">284 Token Optimiser · 383 NexusIDE</text>
+  </g>
+</svg>
